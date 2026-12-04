@@ -1,4 +1,5 @@
 import Foundation
+import os
 import SwiftUI
 import UIKit
 
@@ -6,22 +7,27 @@ import UIKit
 
 // MARK: - AVBeam
 
-public final class AVBeam: NSObject, AVBeamProtocol, @unchecked Sendable {
+public final class AVBeam: AVBeamProtocol {
+
+  public init() {}
 
   // MARK: Public
 
-  public var state = AVBeamState.notInitialized
-
-  public weak var messageDelegate: (any AVBeamMessageDelegate)?
-  public weak var scanDocumentDelegate: (any AVBeamScanDocumentDelegate)?
-  public weak var recordDocumentDelegate: (any AVBeamRecordDocumentDelegate)?
-  public weak var captureFaceDelegate: (any AVBeamCaptureFaceDelegate)?
-  public weak var nfcDelegate: (any AVBeamNfcDelegate)?
+  @MainActor public weak var messageDelegate: (any AVBeamMessageDelegate)?
+  @MainActor public weak var scanDocumentDelegate: (any AVBeamScanDocumentDelegate)?
+  @MainActor public weak var recordDocumentDelegate: (any AVBeamRecordDocumentDelegate)?
+  @MainActor public weak var captureFaceDelegate: (any AVBeamCaptureFaceDelegate)?
+  @MainActor public weak var nfcDelegate: (any AVBeamNfcDelegate)?
 
   public func initialize(using config: AVBeamInitConfig) throws  {
-    messageDelegate?.didReceiveNotification(notification: .initialized)
+    DispatchQueue.main.async { [weak self] in
+      MainActor.assumeIsolated {
+        self?.messageDelegate?.didReceiveNotification(notification: .initialized)
+      }
+    }
   }
 
+  @MainActor
   public func getGLView(width: Int, height: Int) -> UIView  {
     UIView()
   }

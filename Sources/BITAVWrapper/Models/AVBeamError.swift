@@ -1,6 +1,8 @@
 import Foundation
 
-public enum AVBeamError: Int, Error, Codable {
+// MARK: - AVBeamError
+
+public enum AVBeamError: Int, Error, Codable, Sendable {
   // Special cases
   case noImages = 999
   case none = 0
@@ -166,16 +168,18 @@ public enum AVBeamError: Int, Error, Codable {
     self.init(rawValue: error)
   }
 
+  // MARK: Public
+
   public var textkey: String {
-    return "avbeam_error_\(self)"
+    "avbeam_error_\(self)"
   }
 }
 
-// MARK: - LocalizedError
+// MARK: LocalizedError
 
 extension AVBeamError: LocalizedError {
 
-  // Returns the textkey which must be mapped in the app translations
+  /// Returns the textkey which must be mapped in the app translations
   public var errorDescription: String? {
     textkey
   }

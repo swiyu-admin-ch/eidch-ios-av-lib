@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - AVBeamPackageData
 
-public struct AVBeamPackageData: Codable, Equatable {
+public struct AVBeamPackageData: Codable, Equatable, Sendable {
 
   // MARK: Lifecycle
 

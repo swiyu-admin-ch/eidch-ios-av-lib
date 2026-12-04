@@ -1,6 +1,6 @@
 import Foundation
 
-class Weak<T: AnyObject> {
+final class Weak<T: AnyObject> {
 
   // MARK: Lifecycle
 

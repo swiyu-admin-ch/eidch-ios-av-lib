@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - AVBeamFileType
 
-public enum AVBeamFileType: Int, CaseIterable, Codable {
+public enum AVBeamFileType: Int, CaseIterable, Codable, Sendable {
   case unknown = -1
 
   // Document formats

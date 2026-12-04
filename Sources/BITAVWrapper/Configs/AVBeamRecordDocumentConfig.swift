@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamRecordDocumentConfig {
+public struct AVBeamRecordDocumentConfig: Sendable {
   // MARK: Lifecycle
 
   public init(files: [AVBeamFile] = [], timeout: TimeInterval = 30) {

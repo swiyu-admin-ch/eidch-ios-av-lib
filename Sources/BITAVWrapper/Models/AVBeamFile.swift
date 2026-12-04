@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamFile: Codable, Hashable {
+public struct AVBeamFile: Codable, Hashable, Sendable {
   public let type: AVBeamFileType
   public let description: String
   public let data: Data

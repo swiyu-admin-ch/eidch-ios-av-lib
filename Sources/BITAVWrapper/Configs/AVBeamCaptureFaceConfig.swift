@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamCaptureFaceConfig {
+public struct AVBeamCaptureFaceConfig: Sendable {
 
   public let files: [AVBeamFile]
   public let duration: TimeInterval

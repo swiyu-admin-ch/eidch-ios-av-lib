@@ -8,6 +8,7 @@ import Foundation
  * Implement this protocol to receive and handle the results of a document
  * scanning operation started with `startScanDocument`.
  */
+@MainActor
 public protocol AVBeamScanDocumentDelegate: AnyObject {
   /**
    * Called when the document scanning process has completed successfully.

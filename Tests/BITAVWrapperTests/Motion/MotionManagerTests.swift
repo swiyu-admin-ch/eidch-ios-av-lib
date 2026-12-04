@@ -2,14 +2,15 @@ import CoreMotion
 import XCTest
 @testable import BITAVWrapper
 
+@MainActor
 class MotionManagerTests: XCTestCase {
 
   var sut: MotionManager!
   var mockMotionProvider: MockMotionDataProvider!
   var mockDelegate: MockMotionManagerDelegate!
 
-  override func setUp() {
-    super.setUp()
+  override func setUp() async throws {
+    try await super.setUp()
     mockMotionProvider = MockMotionDataProvider()
     mockDelegate = MockMotionManagerDelegate()
     sut = MotionManager(
@@ -20,11 +21,11 @@ class MotionManagerTests: XCTestCase {
     sut.delegate = mockDelegate
   }
 
-  override func tearDown() {
+  override func tearDown() async throws {
     sut = nil
     mockMotionProvider = nil
     mockDelegate = nil
-    super.tearDown()
+    try await super.tearDown()
   }
 
   // MARK: - Initialization Tests
@@ -102,7 +103,7 @@ class MotionManagerTests: XCTestCase {
 
   // MARK: - Motion Data Collection Tests
 
-  func testMotionDataCollection_CreatesCorrectRecord() {
+  func testMotionDataCollection_CreatesCorrectRecord() throws {
     let startExpectation = expectation(description: "Start collecting")
     let recordExpectation = expectation(description: "Receive record")
 
@@ -125,7 +126,7 @@ class MotionManagerTests: XCTestCase {
     XCTAssertTrue(mockDelegate.didReceiveRecordCalled)
     XCTAssertEqual(mockDelegate.lastTotalRecords, 1)
 
-    let record = sut.records.first!
+    let record = try XCTUnwrap(sut.records.first)
     XCTAssertEqual(record.timestamp, 1.5)
     XCTAssertEqual(record.accX, 10) // 0.1 * 100
     XCTAssertEqual(record.accY, 20) // 0.2 * 100
@@ -485,9 +486,38 @@ class MotionManagerTests: XCTestCase {
     XCTAssertEqual(mockDelegate.collectedRecords.count, 1)
   }
 
+  func testStart_ClearsRecordsFromPreviousCycle() {
+    let startExpectation1 = expectation(description: "Start collecting 1")
+    let collectExpectation1 = expectation(description: "Collect records 1")
+    mockDelegate.onDidStartCollecting = { _ in startExpectation1.fulfill() }
+    mockDelegate.onDidCollectRecords = { _, _ in collectExpectation1.fulfill() }
+
+    sut.start()
+    wait(for: [startExpectation1], timeout: 1.0)
+    mockMotionProvider.simulateMotionUpdate(timestamp: 1.0)
+    mockMotionProvider.simulateMotionUpdate(timestamp: 2.0)
+    sut.stop()
+    wait(for: [collectExpectation1], timeout: 1.0)
+
+    // Second cycle without calling reset()
+    mockDelegate.reset()
+    let startExpectation2 = expectation(description: "Start collecting 2")
+    let collectExpectation2 = expectation(description: "Collect records 2")
+    mockDelegate.onDidStartCollecting = { _ in startExpectation2.fulfill() }
+    mockDelegate.onDidCollectRecords = { _, _ in collectExpectation2.fulfill() }
+
+    sut.start()
+    wait(for: [startExpectation2], timeout: 1.0)
+    mockMotionProvider.simulateMotionUpdate(timestamp: 3.0)
+    sut.stop()
+    wait(for: [collectExpectation2], timeout: 1.0)
+
+    XCTAssertEqual(mockDelegate.collectedRecords.count, 1)
+  }
+
   // MARK: - Thread Safety Tests
 
-  func testConcurrentAccess() {
+  func testConcurrentAccess() throws {
     let startExpectation = expectation(description: "Start collecting")
     let stopExpectation = expectation(description: "Stop collecting")
 
@@ -500,22 +530,24 @@ class MotionManagerTests: XCTestCase {
     }
 
     let group = DispatchGroup()
+    let sut = try XCTUnwrap(sut)
+    let mockMotionProvider = try XCTUnwrap(mockMotionProvider)
 
     group.enter()
     DispatchQueue.global().async {
-      self.sut.start()
+      sut.start()
       group.leave()
     }
 
     group.enter()
     DispatchQueue.global().asyncAfter(deadline: .now() + 0.1) {
-      self.mockMotionProvider.simulateMotionUpdate(timestamp: 1.0)
+      mockMotionProvider.simulateMotionUpdate(timestamp: 1.0)
       group.leave()
     }
 
     group.enter()
     DispatchQueue.global().asyncAfter(deadline: .now() + 0.2) {
-      self.sut.stop()
+      sut.stop()
       group.leave()
     }
 

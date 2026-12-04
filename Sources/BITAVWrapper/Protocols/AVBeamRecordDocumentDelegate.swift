@@ -8,6 +8,7 @@ import Foundation
  * Implement this protocol to receive and handle the results of a document
  * recording operation started with `startRecordDocument`.
  */
+@MainActor
 public protocol AVBeamRecordDocumentDelegate: AnyObject {
   /**
    * Called when the document recording process has completed successfully.

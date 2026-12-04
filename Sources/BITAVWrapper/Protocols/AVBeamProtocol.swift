@@ -20,15 +20,6 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
   init()
 
   /**
-   * Current state of the AVBeam instance.
-   *
-   * This property provides access to the current operational state of the AVBeam
-   * instance, which can be used to determine if the library is properly initialized,
-   * if scanning operations are in progress, or if there are any error conditions.
-   */
-  var state: AVBeamState { get }
-
-  /**
    * Initializes the AVBeam instance with the provided configuration.
    *
    * @param config Configuration settings required to initialize the AVBeam instance.
@@ -62,6 +53,7 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * @note The returned view should be added to your view hierarchy before starting
    *       any camera-based operations to ensure proper rendering.
    */
+  @MainActor
   func getGLView(width: Int, height: Int) -> UIView
 
   /**
@@ -101,8 +93,8 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * @throws AVBeamError if scanning cannot be started or the camera is not active.
    *
    * @note This method returns immediately. All processing and results are delivered
-   *       asynchronously through the delegate pattern on a background thread, with
-   *       delegate callbacks dispatched to the main thread for UI updates.
+   *       asynchronously through the delegate pattern. Delegate callbacks are
+   *       delivered on the main actor.
    */
   func startScanDocument(config: AVBeamScanDocumentConfig) throws
 
@@ -127,8 +119,8 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * @throws AVBeamError if face capture cannot be started or the camera is not active.
    *
    * @note This method returns immediately. All processing and results are delivered
-   *       asynchronously through the delegate pattern on a background thread, with
-   *       delegate callbacks dispatched to the main thread for UI updates.
+   *       asynchronously through the delegate pattern. Delegate callbacks are
+   *       delivered on the main actor.
    */
   func startCaptureFace(config: AVBeamCaptureFaceConfig) throws
 
@@ -176,8 +168,8 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    *                     or insufficient storage space is available.
    *
    * @note This method returns immediately. All processing and results are delivered
-   *       asynchronously through the delegate pattern on a background thread, with
-   *       delegate callbacks dispatched to the main thread for UI updates.
+   *       asynchronously through the delegate pattern. Delegate callbacks are
+   *       delivered on the main actor.
    */
   func startRecordDocument(config: AVBeamRecordDocumentConfig) throws
 
@@ -205,6 +197,7 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    *
    * Set this delegate to receive general error messages and system notifications.
    */
+  @MainActor
   var messageDelegate: AVBeamMessageDelegate? { get set }
 
   /**
@@ -213,6 +206,7 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * Set this delegate before calling `startScanDocument` to receive the results
    * when the scanning process completes or provides incremental updates.
    */
+  @MainActor
   var scanDocumentDelegate: AVBeamScanDocumentDelegate? { get set }
 
   /**
@@ -221,6 +215,7 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * Set this delegate before calling `startRecordDocument` to receive the results
    * when the recording process completes or provides incremental updates.
    */
+  @MainActor
   var recordDocumentDelegate: AVBeamRecordDocumentDelegate? { get set }
 
   /**
@@ -229,6 +224,7 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * Set this delegate before calling `startCaptureFace` to receive the results
    * when the face capturing process completes or provides detection updates.
    */
+  @MainActor
   var captureFaceDelegate: AVBeamCaptureFaceDelegate? { get set }
 
   /**
@@ -237,5 +233,6 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
    * Set this delegate before calling `startNfcScan` to receive the results
    * when the NFC scanning process completes or provides incremental updates.
    */
+  @MainActor
   var nfcDelegate: AVBeamNfcDelegate? { get set }
 }

@@ -1,5 +1,5 @@
 /// Map enum based on ELogLevel enum present in PXLSDK
-public enum LogLevel: Int {
+public enum LogLevel: Int, Sendable {
   case none = 0
   case errors = 1
   case warnings = 2 // 1 << 1

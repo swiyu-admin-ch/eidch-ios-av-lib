@@ -8,6 +8,7 @@ import Foundation
  * Implement this protocol to receive and handle the results of a face
  * capturing operation started with `startCaptureFace`.
  */
+@MainActor
 public protocol AVBeamCaptureFaceDelegate: AnyObject {
   /**
    * Called when the face capturing process has completed successfully.

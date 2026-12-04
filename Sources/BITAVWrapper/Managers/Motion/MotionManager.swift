@@ -3,7 +3,7 @@ import Foundation
 
 // MARK: - MotionManager
 
-final class MotionManager {
+final class MotionManager: @unchecked Sendable {
 
   // MARK: Lifecycle
 
@@ -30,9 +30,9 @@ final class MotionManager {
   private(set) var records = [MotionRecord]()
   private(set) var isCollecting = false
 
-  var recordsLimit: Int
+  let recordsLimit: Int
 
-  weak var delegate: MotionManagerDelegate?
+  weak var delegate: (any MotionManagerDelegate)?
 
   var isMotionAvailable: Bool {
     motionDataProvider.isDeviceMotionAvailable
@@ -46,9 +46,8 @@ final class MotionManager {
   }
 
   func stop() {
-    queue.addOperation { [weak self] in
-      guard let self else { return }
-      _stop()
+    queue.addOperation {
+      self._stop()
     }
   }
 
@@ -86,6 +85,7 @@ final class MotionManager {
       return
     }
 
+    records.removeAll()
     isCollecting = true
 
     notifyDelegateOnMain { [weak self] in
@@ -173,12 +173,8 @@ final class MotionManager {
     dispatchPrecondition(condition: .onQueue(dispatchQueue))
   }
 
-  private func notifyDelegateOnMain(_ block: @escaping () -> Void) {
-    if Thread.isMainThread {
-      block()
-    } else {
-      DispatchQueue.main.async(execute: block)
-    }
+  private func notifyDelegateOnMain(_ block: @escaping @Sendable @MainActor () -> Void) {
+    DispatchQueue.asyncOnMainActor(block)
   }
 }
 
@@ -187,7 +183,7 @@ final class MotionManager {
 enum MotionManagerError: LocalizedError {
   case motionDataNotAvailable
   case alreadyCollecting
-  case motionUpdateError(Error)
+  case motionUpdateError(any Error)
 
   var errorDescription: String? {
     switch self {

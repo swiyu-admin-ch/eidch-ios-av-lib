@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamScanNfcConfig: Codable, Equatable {
+public struct AVBeamScanNfcConfig: Codable, Equatable, Sendable {
 
   // MARK: Lifecycle
 

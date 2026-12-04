@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - AVBeamNotification
 
-public enum AVBeamNotification: Int, Codable {
+public enum AVBeamNotification: Int, Codable, Sendable {
   // General status
   case initialized = 0
   case messageClear = 1
@@ -90,7 +90,7 @@ public enum AVBeamNotification: Int, Codable {
   case securityFeaturesTracking = 904
   case securityFeaturesTrackingLost = 905
 
-  // Streaming (1000)
+  /// Streaming (1000)
   case streamingStarted = 1000
 
   // NFC (1100-1123)
@@ -134,7 +134,9 @@ public enum AVBeamNotification: Int, Codable {
     self.init(rawValue: status)
   }
 
-  // Returns the textkey which must be mapped in the app translations
+  // MARK: Public
+
+  /// Returns the textkey which must be mapped in the app translations
   public var textkey: String {
     "avbeam_notification_\(self)"
   }

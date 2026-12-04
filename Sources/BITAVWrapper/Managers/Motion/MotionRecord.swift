@@ -1,7 +1,7 @@
 import CoreMotion
 import Foundation
 
-public class MotionRecord: Codable {
+public final class MotionRecord: Codable, Sendable {
 
   // MARK: Lifecycle
 
@@ -50,18 +50,18 @@ public class MotionRecord: Codable {
 
   // MARK: Public
 
-  public var timestamp: Float32
-  public var accX: Float32
-  public var accY: Float32
-  public var accZ: Float32
-  public var accGravX: Float32
-  public var accGravY: Float32
-  public var accGravZ: Float32
-  public var gyroAlpha: Float32
-  public var gyroBeta: Float32
-  public var gyroGamma: Float32
-  public var interval: UInt16
-  public var event: UInt16
+  public let timestamp: Float32
+  public let accX: Float32
+  public let accY: Float32
+  public let accZ: Float32
+  public let accGravX: Float32
+  public let accGravY: Float32
+  public let accGravZ: Float32
+  public let gyroAlpha: Float32
+  public let gyroBeta: Float32
+  public let gyroGamma: Float32
+  public let interval: UInt16
+  public let event: UInt16
 
   public func parse(into data: inout Data) {
     withUnsafePointer(to: timestamp) { data.append(UnsafeBufferPointer(start: $0, count: 1)) }

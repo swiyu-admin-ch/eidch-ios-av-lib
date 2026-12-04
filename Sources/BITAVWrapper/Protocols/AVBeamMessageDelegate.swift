@@ -8,6 +8,7 @@ import Foundation
  * Implement this protocol to receive and handle errors and notifications that are
  * not specific to any particular functionality.
  */
+@MainActor
 public protocol AVBeamMessageDelegate: AnyObject {
   /**
    * Called when an error occurs during any AVBeam operation.

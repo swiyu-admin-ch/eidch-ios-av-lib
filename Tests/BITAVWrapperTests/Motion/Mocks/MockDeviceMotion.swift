@@ -24,10 +24,21 @@ class MockDeviceMotion: CMDeviceMotion {
 
   // MARK: Internal
 
-  override var timestamp: TimeInterval { _timestamp }
-  override var userAcceleration: CMAcceleration { _userAcceleration }
-  override var gravity: CMAcceleration { _gravity }
-  override var rotationRate: CMRotationRate { _rotationRate }
+  override var timestamp: TimeInterval {
+    _timestamp
+  }
+
+  override var userAcceleration: CMAcceleration {
+    _userAcceleration
+  }
+
+  override var gravity: CMAcceleration {
+    _gravity
+  }
+
+  override var rotationRate: CMRotationRate {
+    _rotationRate
+  }
 
   // MARK: Private
 

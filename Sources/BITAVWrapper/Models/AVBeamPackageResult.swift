@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamPackageResult: Codable, Equatable, Hashable {
+public struct AVBeamPackageResult: Codable, Equatable, Hashable, Sendable {
 
   public init(data: AVBeamPackageData, files: [AVBeamFile]) {
     self.data = data

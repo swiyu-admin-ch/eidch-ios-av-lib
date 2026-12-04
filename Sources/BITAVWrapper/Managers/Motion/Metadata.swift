@@ -9,10 +9,7 @@ public struct MotionMetadata {
     self.records = records
   }
 
-  // MARK: Internal
-
-  var header: MotionHeader
-  var records: [MotionRecord]
+  // MARK: Public
 
   public func asData() -> Data {
     var data = Data()
@@ -25,4 +22,10 @@ public struct MotionMetadata {
 
     return data
   }
+
+  // MARK: Internal
+
+  var header: MotionHeader
+  var records: [MotionRecord]
+
 }

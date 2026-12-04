@@ -1,6 +1,6 @@
 import Foundation
 
-public enum AVBeamContentField: Int, CaseIterable {
+public enum AVBeamContentField: Int, CaseIterable, Sendable {
   // MRZ Fields
   case mrzType = 40
   case mrzSubtype = 41
@@ -185,7 +185,7 @@ public enum AVBeamContentField: Int, CaseIterable {
   case dcClassifiedDocumentFirstScan = 400
   case dcClassifiedDocumentSecondScan = 401
 
-  // Process ID
+  /// Process ID
   case processId = 500
 
   // Auxiliary
@@ -325,7 +325,7 @@ public enum AVBeamContentField: Int, CaseIterable {
   case barcodeEndorsements = 915
   case vizEndorsements = 916
 
-  // Unknown
+  /// Unknown
   case unknown = 1000
 
   // MARK: Lifecycle

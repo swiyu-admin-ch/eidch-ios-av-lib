@@ -1,15 +1,15 @@
 import CoreMotion
 @testable import BITAVWrapper
 
-class MockMotionDataProvider: MotionDataProvider {
+final class MockMotionDataProvider: MotionDataProvider, @unchecked Sendable {
   var isDeviceMotionAvailable = true
   var deviceMotionUpdateInterval: TimeInterval = 0.016
   var startCalled = false
   var stopCalled = false
-  var handler: CMDeviceMotionHandler?
+  var handler: SendableDeviceMotionHandler?
   var updateQueue: OperationQueue?
 
-  func startDeviceMotionUpdates(to queue: OperationQueue, withHandler handler: @escaping CMDeviceMotionHandler) {
+  func startDeviceMotionUpdates(to queue: OperationQueue, withHandler handler: @escaping SendableDeviceMotionHandler) {
     startCalled = true
     self.handler = handler
     updateQueue = queue
@@ -33,7 +33,8 @@ class MockMotionDataProvider: MotionDataProvider {
       rotationRate: rotationRate)
 
     // Dispatch to the operation queue like the real CMMotionManager does
-    if let queue = updateQueue, let handler = handler {
+    if let queue = updateQueue, let handler {
+      nonisolated(unsafe) let mockData = mockData
       queue.addOperation {
         handler(mockData, nil)
       }
@@ -44,7 +45,7 @@ class MockMotionDataProvider: MotionDataProvider {
     let errorToSend = error ?? NSError(domain: "TestError", code: 1, userInfo: [NSLocalizedDescriptionKey: "Test error"])
 
     // Dispatch to the operation queue like the real CMMotionManager does
-    if let queue = updateQueue, let handler = handler {
+    if let queue = updateQueue, let handler {
       queue.addOperation {
         handler(nil, errorToSend)
       }

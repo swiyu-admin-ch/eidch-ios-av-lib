@@ -2,6 +2,7 @@ import Foundation
 
 // MARK: - MotionManagerDelegate
 
+@MainActor
 protocol MotionManagerDelegate: AnyObject {
   func motionManager(_ manager: MotionManager, didCollectRecords records: [MotionRecord])
   func motionManager(_ manager: MotionManager, didFailWithError error: MotionManagerError)

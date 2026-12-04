@@ -11,7 +11,7 @@ class MockMotionManagerDelegate: MotionManagerDelegate {
 
   // Store received data
   var lastError: MotionManagerError?
-  var collectedRecords: [MotionRecord] = []
+  var collectedRecords = [MotionRecord]()
   var lastReceivedRecord: MotionRecord?
   var lastTotalRecords = 0
 

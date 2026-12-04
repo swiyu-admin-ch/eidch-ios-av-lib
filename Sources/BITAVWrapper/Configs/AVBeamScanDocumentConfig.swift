@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AVBeamScanDocumentConfig {
+public struct AVBeamScanDocumentConfig: Sendable {
 
   // MARK: Lifecycle
 
