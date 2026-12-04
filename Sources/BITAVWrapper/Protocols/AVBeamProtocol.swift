@@ -20,6 +20,16 @@ public protocol AVBeamProtocol: AnyObject, Sendable {
   init()
 
   /**
+   * Current state of the AVBeam instance.
+   *
+   * This property provides access to the current operational state of the AVBeam
+   * instance, which can be used to determine if the library is properly initialized,
+   * if scanning operations are in progress, or if there are any error conditions.
+   * It is safe to read from any thread.
+   */
+  var state: AVBeamState { get }
+
+  /**
    * Initializes the AVBeam instance with the provided configuration.
    *
    * @param config Configuration settings required to initialize the AVBeam instance.

@@ -19,6 +19,8 @@ public final class AVBeam: AVBeamProtocol {
   @MainActor public weak var captureFaceDelegate: (any AVBeamCaptureFaceDelegate)?
   @MainActor public weak var nfcDelegate: (any AVBeamNfcDelegate)?
 
+  nonisolated(unsafe) public var state = AVBeamState.notInitialized
+
   public func initialize(using config: AVBeamInitConfig) throws  {
     DispatchQueue.main.async { [weak self] in
       MainActor.assumeIsolated {
